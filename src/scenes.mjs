@@ -77,8 +77,22 @@ const SCENES = {
     <rect x="0" y="108" width="${W}" height="12" fill="#9b9fa8"/>
     <path d="M228 108 L246 62" stroke="#e3c44c" stroke-width="3"/><path d="M236 108 L254 62" stroke="#e3c44c" stroke-width="3"/>
     ${[0, 1, 2, 3].map((i) => `<line x1="${231 + i * 4.5}" y1="${98 - i * 11}" x2="${239 + i * 4.5}" y2="${98 - i * 11}" stroke="#e3c44c" stroke-width="2"/>`).join('')}
-    <circle cx="70" cy="98" r="4" fill="${INK}"/><rect x="66" y="102" width="8" height="8" fill="#e85a2a"/>
-    <circle cx="86" cy="98" r="4" fill="${INK}"/><rect x="82" y="102" width="8" height="8" fill="#e85a2a"/>
+    <g transform="translate(44 92)">
+      <rect x="0" y="0" width="58" height="18" rx="2" fill="#c8281e" stroke="${INK}" stroke-width="1"/>
+      <rect x="40" y="-6" width="18" height="12" rx="2" fill="#c8281e" stroke="${INK}" stroke-width="1"/>
+      <rect x="44" y="-3" width="10" height="6" fill="#bcd8ec"/>
+      <rect x="4" y="-4" width="34" height="3" fill="#d8d8d8"/>
+      <rect x="44" y="-9" width="6" height="3" fill="#4a8fe8"/>
+      <rect x="2" y="7" width="54" height="2.5" fill="#f3efe6"/>
+      <circle cx="12" cy="18" r="4.5" fill="${INK}"/><circle cx="46" cy="18" r="4.5" fill="${INK}"/>
+    </g>
+    <path d="M112 96 Q130 58 150 70" fill="none" stroke="#9fd0f0" stroke-width="2.4" stroke-dasharray="3 2"/>
+    <g fill="${INK}">
+      <circle cx="110" cy="92" r="3.4"/><rect x="106.5" y="95" width="7" height="11" fill="#e3a21a"/>
+      <circle cx="210" cy="96" r="3.4"/><rect x="206.5" y="99" width="7" height="9" fill="#e3a21a"/>
+      <circle cx="220" cy="96" r="3.4"/><rect x="216.5" y="99" width="7" height="9" fill="#e3a21a"/>
+    </g>
+    <path d="M206 106 h18" stroke="#f3efe6" stroke-width="2.5"/>
     ${flag(18, 8, 22, ['#0057b7', '#ffd700'])}
   `, ['#8a93a6', '#e6d9c4']),
 
