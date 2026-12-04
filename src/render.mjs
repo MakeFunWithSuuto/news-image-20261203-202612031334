@@ -47,7 +47,9 @@ function kicker(s, withField = true) {
 
 function leadCard(s) {
   return `<article class="lead">
-    <div class="art">${renderScene(s.scene, s.n)}</div>
+    <div class="art">${renderScene(s.scene, s.n)}
+      <div class="badge"><b>${esc(s.stat.value)}</b><span>${esc(s.stat.label)}</span></div>
+    </div>
     ${kicker(s)}
     <h2>${esc(s.headline)}</h2>
     <p>${esc(s.summary)}</p>
@@ -58,7 +60,9 @@ function leadCard(s) {
 
 function gridCard(s) {
   return `<article class="card">
-    <div class="art">${renderScene(s.scene, s.n)}</div>
+    <div class="art">${renderScene(s.scene, s.n)}
+      <div class="badge sm"><b>${esc(s.stat.value)}</b></div>
+    </div>
     ${kicker(s, false)}
     <h3>${esc(s.headline)}</h3>
     <p>${esc(s.summary)}</p>
@@ -81,13 +85,14 @@ body { background: #f7f2e7; color: #1d2433; font-family: 'Ubuntu Sans', 'DejaVu 
 .serif { font-family: 'DejaVu Serif', serif; }
 .top { display: flex; justify-content: space-between; font-size: 11.5px; font-weight: 700; letter-spacing: 1.6px; color: #b3261e; border-bottom: 2px solid #1d2433; padding-bottom: 3px; }
 .top span:last-child { color: #1d2433; }
-.mast { display: flex; align-items: flex-end; gap: 14px; padding: 4px 0 4px; }
+.masthead { background: #1d2433; color: #f7f2e7; margin: 0 -16px; padding: 2px 16px 0; }
+.mast { display: flex; align-items: flex-end; gap: 14px; padding: 2px 0 2px; }
 .mast h1 { font-family: 'DejaVu Serif', serif; font-size: 46px; line-height: 1.12; letter-spacing: -1.5px; flex: 1; white-space: nowrap; }
 .counts { display: flex; gap: 6px; }
-.counts div { border: 1.5px solid #1d2433; padding: 2px 8px 3px; text-align: center; min-width: 74px; }
-.counts b { display: block; font-family: 'DejaVu Serif', serif; font-size: 25px; color: #b3261e; line-height: 1.05; }
+.counts div { border: 1.5px solid #f7f2e7; padding: 2px 8px 3px; text-align: center; min-width: 74px; }
+.counts b { display: block; font-family: 'DejaVu Serif', serif; font-size: 25px; color: #ffcf5c; line-height: 1.05; }
 .counts span { font-size: 9.5px; font-weight: 700; letter-spacing: 1px; }
-.deck { font-size: 14.5px; font-weight: 500; padding: 1px 0 4px; border-bottom: 1px solid #1d2433; white-space: nowrap; overflow: hidden; }
+.deck { font-size: 14.5px; font-weight: 500; padding: 1px 0 5px; color: #ffe8b0; white-space: nowrap; overflow: hidden; }
 .clock { display: flex; gap: 0; font-size: 10.5px; padding: 3px 0; border-bottom: 3px double #1d2433; white-space: nowrap; }
 .clock div { flex: 1; padding: 0 5px; border-left: 1px solid #c9bfa8; overflow: hidden; }
 .clock div:first-child { border-left: 0; padding-left: 0; flex: 0 0 auto; font-weight: 700; color: #b3261e; letter-spacing: 1px; }
@@ -97,11 +102,11 @@ body { background: #f7f2e7; color: #1d2433; font-family: 'Ubuntu Sans', 'DejaVu 
 .art svg { display: block; width: 100%; height: 100%; }
 .lead .art { height: 120px; }
 .card .art { height: 80px; }
-.badge { position: absolute; right: 6px; bottom: 6px; background: #1d2433; color: #fff; padding: 2px 8px 3px; text-align: center; border-radius: 2px; }
-.badge b { display: block; font-family: 'DejaVu Serif', serif; font-size: 22px; line-height: 1.05; }
+.badge { position: absolute; right: 0; top: 0; background: #b3261e; color: #fff; padding: 2px 7px 3px; text-align: center; box-shadow: -1px 1px 0 #1d2433; }
+.badge b { display: block; font-family: 'DejaVu Serif', serif; font-size: 18px; line-height: 1.05; }
 .badge span { display: block; font-size: 9px; letter-spacing: 0.6px; text-transform: uppercase; }
-.badge.sm { padding: 1px 6px 2px; right: 4px; bottom: 4px; }
-.badge.sm b { font-size: 14px; }
+.badge.sm { padding: 1px 5px 2px; }
+.badge.sm b { font-size: 12.5px; }
 .kicker { font-size: 9.5px; font-weight: 700; letter-spacing: 0.3px; color: #b3261e; text-transform: uppercase; margin-top: 4px; white-space: nowrap; overflow: hidden; }
 .kicker b { display: inline-block; background: #b3261e; color: #fff; border-radius: 8px; min-width: 15px; text-align: center; padding: 0 3px; }
 .kicker i { font-style: normal; color: #5a5f6b; }
@@ -134,6 +139,7 @@ body { background: #f7f2e7; color: #1d2433; font-family: 'Ubuntu Sans', 'DejaVu 
 .foot { font-size: 8.8px; color: #4a4f5c; border-top: 1px solid #1d2433; margin-top: 4px; padding: 3px 0 5px; line-height: 1.3; }
 </style></head><body><div class="page">
   <div class="top"><span>THE WORLD IN ONE DAY · ONE-PAGE GLOBAL EDITION</span><span>${all.length} STORIES · ${regions.size} REGIONS · THU 3 DEC 2026</span></div>
+  <div class="masthead">
   <div class="mast">
     <h1>${esc(data.date)}</h1>
     <div class="counts">
@@ -143,6 +149,7 @@ body { background: #f7f2e7; color: #1d2433; font-family: 'Ubuntu Sans', 'DejaVu 
     </div>
   </div>
   <div class="deck">${esc(data.deck)}</div>
+  </div>
   <div class="numbers"><div class="nlabel">THE DAY IN NUMBERS</div>${data.numbers.map((x) => `<div><b>${esc(x.value)}</b><span>${esc(x.label)}</span></div>`).join('')}</div>
   <div class="clock"><div>THE DAY (UTC)</div>${data.timeline.map((t) => `<div><b>${esc(t.when)}</b> ${esc(t.text)}</div>`).join('')}</div>
   <section class="leads">${data.leads.map(leadCard).join('')}</section>

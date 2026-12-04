@@ -269,6 +269,8 @@ const SCENES = {
     ${flag(14, 16, 22, ['#de2910'])}
     <rect x="16" y="17" width="5" height="4" fill="#ffde00"/>
     ${flag(46, 16, 22, ['#024fa2', '#ffffff', '#ed1c27', '#ffffff', '#024fa2'])}
+    <circle cx="53" cy="22.8" r="3.4" fill="#fff"/>
+    <path d="M53 20 L53.8 22.1 L56 22.1 L54.2 23.4 L54.9 25.5 L53 24.2 L51.1 25.5 L51.8 23.4 L50 22.1 L52.2 22.1 Z" fill="#ed1c27"/>
   `, ['#cfe0ee', '#f4ead6']),
 
   // Europa Clipper's solar arrays sweeping past Earth on its gravity-assist arc.
