@@ -194,7 +194,9 @@ const SCENES = {
     <path d="M0 92 Q50 86 100 94 T200 92 T300 94 V104 Q240 100 180 104 T60 102 T0 104 Z" fill="#5b7c99"/>
     <rect x="0" y="104" width="${W}" height="16" fill="#3b3226"/>
     ${[96, 120, 144, 168, 192].map((x) => `<g><rect x="${x - 7}" y="104" width="14" height="6" rx="2" fill="#c9893a"/>${fire(x, 104, 0.45)}</g>`).join('')}
-    ${flag(256, 2, 18, ['#dc143c'])}
+    <line x1="16" y1="4" x2="16" y2="58" stroke="${INK}" stroke-width="1.2"/>
+    <path d="M16 4 L40 22 H24 L42 42 H16 Z" fill="#dc143c" stroke="#003893" stroke-width="2.2" stroke-linejoin="round"/>
+    <circle cx="23" cy="17" r="3" fill="#fff"/><circle cx="23" cy="34" r="3.6" fill="#fff"/>
   `, ['#a9b8cc', '#e8e0d0']),
 
   // Venezuela: a plane descending toward Caracas under the Ávila ridge, flag waving.
@@ -239,7 +241,9 @@ const SCENES = {
       <path d="M196 102 V30 Q212 8 228 30 V102 Z M204 32 Q212 22 220 32 V40 H204 Z" fill-rule="evenodd"/>
       <rect x="240" y="64" width="26" height="38"/><rect x="270" y="76" width="30" height="26"/><rect x="96" y="76" width="28" height="26"/>
     </g>
-    ${windows(60, 62, 2, 4, 10, 9, '#f6d27a', 1)}${windows(244, 68, 2, 3, 11, 10, '#f6d27a', 2)}
+    ${windows(60, 62, 2, 4, 10, 9, '#f6d27a', 1)}
+    ${flag(10, 6, 30, ['#006c35'])}
+    <path d="M14 14 h18 M15 18 h20" stroke="#fff" stroke-width="1.6"/>${windows(244, 68, 2, 3, 11, 10, '#f6d27a', 2)}
     <path d="M10 46 Q60 30 92 32" fill="none" stroke="#f3efe6" stroke-width="2" stroke-dasharray="3 3"/>
     <path d="M130 108 Q110 70 96 34" fill="none" stroke="#fff" stroke-width="1.6"/>
     <circle cx="96" cy="32" r="12" fill="#ffb347"/><circle cx="96" cy="32" r="6" fill="#fff2b0"/>

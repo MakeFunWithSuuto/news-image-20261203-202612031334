@@ -72,17 +72,17 @@ export function renderWorldMap(pins) {
         y += Math.sin(a) * (min - d + 1.5);
       }
     }
-    x = Math.max(8, Math.min(WIDTH - 8, x));
-    y = Math.max(8, Math.min(HEIGHT - 8, y));
+    x = Math.max(74, Math.min(336, x));
+    y = Math.max(20, Math.min(116, y));
     placed.push({ x, y, numbered: p.numbered });
     return { ...p, x: x.toFixed(1), y: y.toFixed(1) };
   });
   const dots = laid.filter((p) => !p.numbered)
-    .map((p) => `<circle cx="${p.x}" cy="${p.y}" r="2.6" fill="${p.color}" stroke="#fff" stroke-width="0.7"/>`).join('');
+    .map((p) => `<circle cx="${p.x}" cy="${p.y}" r="2" fill="${p.color}" stroke="#fff" stroke-width="0.5"/>`).join('');
   const numbered = laid.filter((p) => p.numbered)
-    .map((p) => `<g transform="translate(${p.x} ${p.y})"><circle r="6.6" fill="${p.color}" stroke="#fff" stroke-width="1.2"/>
-      <text y="2.9" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="8" fill="#fff">${p.n}</text></g>`).join('');
-  return `<svg viewBox="0 0 ${WIDTH} ${HEIGHT}" xmlns="http://www.w3.org/2000/svg">
+    .map((p) => `<g transform="translate(${p.x} ${p.y})"><circle r="6.2" fill="${p.color}" stroke="#fff" stroke-width="1"/>
+      <text y="2.9" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="8.4" fill="#fff">${p.n}</text></g>`).join('');
+  return `<svg viewBox="66 12 278 112" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
     <rect width="${WIDTH}" height="${HEIGHT}" fill="#e4edf2"/>
     <g fill="#d3c9b0" stroke="#b3a88d" stroke-width="0.6" stroke-linejoin="round">
       ${LANDMASSES.map((c) => `<path d="${polyPath(c)}"/>`).join('')}

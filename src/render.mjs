@@ -101,7 +101,7 @@ body { background: #f7f2e7; color: #1d2433; font-family: 'Ubuntu Sans', 'DejaVu 
 .art { position: relative; overflow: hidden; border: 1px solid #1d2433; }
 .art svg { display: block; width: 100%; height: 100%; }
 .lead .art { height: 120px; }
-.card .art { height: 80px; }
+.card .art { height: 75px; }
 .badge { position: absolute; right: 0; top: 0; background: #b3261e; color: #fff; padding: 2px 7px 3px; text-align: center; box-shadow: -1px 1px 0 #1d2433; }
 .badge b { display: block; font-family: 'DejaVu Serif', serif; font-size: 18px; line-height: 1.05; }
 .badge span { display: block; font-size: 9px; letter-spacing: 0.6px; text-transform: uppercase; }
@@ -127,13 +127,13 @@ body { background: #f7f2e7; color: #1d2433; font-family: 'Ubuntu Sans', 'DejaVu 
 .card .src { font-size: 8.8px; }
 .bottom { display: grid; grid-template-columns: 330px minmax(0, 1fr); gap: 14px; margin-top: 8px; border-top: 3px double #1d2433; padding-top: 5px; flex: 1; min-height: 0; }
 .sect { font-size: 10px; font-weight: 700; letter-spacing: 1.2px; color: #b3261e; margin-bottom: 3px; }
-.map { border: 1px solid #1d2433; height: 96px; overflow: hidden; }
+.map { border: 1px solid #1d2433; height: 122px; overflow: hidden; }
 .map svg { display: block; width: 100%; height: 100%; }
-.datecheck { margin-top: 4px; border: 1.5px solid #b3261e; padding: 3px 6px; font-size: 9.4px; line-height: 1.28; }
+.datecheck { margin-top: 3px; border: 1.5px solid #b3261e; padding: 2px 6px; font-size: 9.6px; line-height: 1.25; white-space: nowrap; overflow: hidden; }
 .datecheck b { color: #b3261e; }
 .briefs { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 14px; }
 .briefs ul { list-style: none; }
-.briefs li { font-size: 12px; line-height: 1.25; padding: 1.6px 0; border-bottom: 1px dotted #c9bfa8; white-space: nowrap; overflow: hidden; text-overflow: clip; }
+.briefs li { font-size: 12px; line-height: 1.25; padding: 1px 0; border-bottom: 1px dotted #c9bfa8; white-space: nowrap; overflow: hidden; text-overflow: clip; }
 .bn { display: inline-block; min-width: 17px; font-weight: 700; color: #b3261e; }
 .bs { color: #6b6f78; }
 .foot { font-size: 8.8px; color: #4a4f5c; border-top: 1px solid #1d2433; margin-top: 4px; padding: 3px 0 5px; line-height: 1.3; }
@@ -158,13 +158,13 @@ body { background: #f7f2e7; color: #1d2433; font-family: 'Ubuntu Sans', 'DejaVu 
     <div>
       <div class="sect">WHERE IT HAPPENED · RED = LEAD STORIES</div>
       <div class="map">${renderWorldMap(pins)}</div>
-      <div class="datecheck"><b>LEFT OUT, NOT 3 DECEMBER:</b> ${esc(data.dateCheck)}</div>
     </div>
     <div>
       <div class="sect">ALSO ON THURSDAY 3 DECEMBER — STORIES ${illustrated.length + 1}–${all.length}</div>
       <div class="briefs"><ul>${data.briefs.slice(0, half).map(brief).join('')}</ul><ul>${data.briefs.slice(half).map(brief).join('')}</ul></div>
     </div>
   </section>
+  <div class="datecheck"><b>LEFT OUT, NOT 3 DECEMBER:</b> ${esc(data.dateCheck)}</div>
   <div class="foot">${esc(data.footer)}</div>
 </div>
 <pre id="overflow" style="display:none"></pre>
@@ -175,9 +175,10 @@ body { background: #f7f2e7; color: #1d2433; font-family: 'Ubuntu Sans', 'DejaVu 
   }
   const foot = document.querySelector('.foot').getBoundingClientRect();
   if (foot.bottom > 1024) bad.push('footer bottom at ' + foot.bottom);
-  for (const el of [document.querySelector('.datecheck'), ...document.querySelectorAll('.briefs li')]) {
-    const r = el.getBoundingClientRect();
-    if (r.bottom > foot.top) bad.push('runs into footer: ' + el.textContent.trim().slice(0, 40));
+  const dc = document.querySelector('.datecheck').getBoundingClientRect();
+  if (dc.bottom > foot.top) bad.push('date check runs into footer');
+  for (const el of [document.querySelector('.map'), ...document.querySelectorAll('.briefs li')]) {
+    if (el.getBoundingClientRect().bottom > dc.top) bad.push('runs into date check: ' + el.textContent.trim().slice(0, 40));
   }
   document.getElementById('overflow').textContent = 'OVERFLOW<<' + bad.join('\\n') + '>>';
 </script>
