@@ -34,11 +34,12 @@
     "label": "26 wounded"
    },
    "headline": "Russian missile hits a Kyiv shopping centre",
-   "summary": "A ballistic missile struck a mall in the capital, killing four. Berlin summoned Russia's envoy after its Kyiv embassy was damaged.",
+   "summary": "A ballistic missile struck a mall in the capital, killing four and wounding 26.",
    "source": "AP / Euronews / Reuters",
    "status": "CONFIRMED",
    "lon": 30.5,
-   "lat": 50.4
+   "lat": 50.4,
+   "why": "It came a day after a barrage that damaged Germany's embassy; Berlin summoned Russia's envoy."
   },
   {
    "region": "South Asia",
@@ -50,11 +51,12 @@
     "label": "seat ceiling"
    },
    "headline": "India's parliament votes to enlarge its lower house",
-   "summary": "The Rajya Sabha passed the bill 177–65, raising the Lok Sabha cap to 850 seats, a third for women from 2029. States must now ratify.",
+   "summary": "The Rajya Sabha voted 177–65 to lift the Lok Sabha cap to 850 seats, a third for women from 2029.",
    "source": "AP / Reuters / OpIndia",
    "status": "CONFIRMED",
    "lon": 77.2,
-   "lat": 28.6
+   "lat": 28.6,
+   "why": "The first seat redraw since the 1970s; southern states fear losing weight. States must ratify."
   },
   {
    "region": "Africa",
@@ -66,11 +68,12 @@
     "label": "per term"
    },
    "headline": "Ethiopia votes to turn its PM into a president",
-   "summary": "Lawmakers merged the prime minister and head-of-state posts. Abiy Ahmed is expected to be sworn in as president in April 2027.",
+   "summary": "Lawmakers merged the prime minister and head-of-state posts into one executive presidency.",
    "source": "Reuters / Bloomberg / ABC",
    "status": "CONFIRMED",
    "lon": 38.7,
-   "lat": 9.0
+   "lat": 9.0,
+   "why": "Abiy Ahmed is set to become president in April 2027; two opposition parties call it a power grab."
   }
  ],
  "cards": [
@@ -210,19 +213,19 @@
    "lat": 10.5
   },
   {
-   "region": "Central America",
-   "place": "Guatemala",
-   "field": "Archaeology",
-   "scene": "maya",
+   "region": "Global",
+   "place": "Crypto markets",
+   "field": "Markets",
+   "scene": "crypto",
    "stat": {
-    "value": "1,500+ yrs"
+    "value": "2-year low"
    },
-   "headline": "Two royal Maya tombs found in Guatemala",
-   "summary": "Archaeologists also found a pit holding remains of over 100 people.",
+   "headline": "Bitcoin and Ether sink to two-year lows",
+   "summary": "The slide followed an NSA warning that AI advances threaten today's encryption.",
    "source": "Euronews",
    "status": "REPORTED",
-   "lon": -89.6,
-   "lat": 17.2
+   "lon": null,
+   "lat": null
   }
  ],
  "briefs": [
@@ -239,7 +242,7 @@
    "region": "Middle East",
    "field": "Politics",
    "place": "Israel",
-   "text": "six Bennett MPs split to talk to Eisenkot",
+   "text": "six Bennett MPs split off to Eisenkot",
    "source": "Haaretz",
    "lon": 35.2,
    "lat": 31.8
@@ -264,21 +267,21 @@
   },
   {
    "region": "East Asia",
-   "field": "Politics",
-   "place": "Seoul",
-   "text": "2 years since martial law: a new holiday",
-   "source": "JoongAng",
-   "lon": 126.9,
-   "lat": 37.5
-  },
-  {
-   "region": "East Asia",
    "field": "Security",
    "place": "Beijing",
-   "text": "air patrols aimed at Japan; Tokyo objects",
+   "text": "air patrols aimed at Japan",
    "source": "Kyodo",
    "lon": 116.4,
    "lat": 39.9
+  },
+  {
+   "region": "East Asia",
+   "field": "Politics",
+   "place": "Seoul",
+   "text": "first People's Sovereignty Day",
+   "source": "JoongAng",
+   "lon": 126.9,
+   "lat": 37.5
   },
   {
    "region": "Southeast Asia",
@@ -290,28 +293,10 @@
    "lat": -8.65
   },
   {
-   "region": "South Asia",
-   "field": "Disaster",
-   "place": "Sylhet",
-   "text": "shopping mall fire kills 1, injures 15",
-   "source": "Daily Star",
-   "lon": 91.9,
-   "lat": 24.9
-  },
-  {
-   "region": "Europe",
-   "field": "Disaster",
-   "place": "Verona",
-   "text": "about 50 cars pile up in fog; 12 hurt",
-   "source": "Euronews",
-   "lon": 11.3,
-   "lat": 45.2
-  },
-  {
    "region": "Europe",
    "field": "Politics",
    "place": "Oslo",
-   "text": "Nobel committee chair dropped, a first",
+   "text": "Nobel committee chair dropped",
    "source": "Euronews",
    "lon": 10.75,
    "lat": 59.9
@@ -320,7 +305,7 @@
    "region": "Europe",
    "field": "Religion",
    "place": "Vatican",
-   "text": "abuse of nuns and friars was hidden",
+   "text": "abuse of nuns and friars hidden",
    "source": "Euronews",
    "lon": 12.45,
    "lat": 41.9
@@ -329,7 +314,7 @@
    "region": "Europe",
    "field": "Justice",
    "place": "Strasbourg",
-   "text": "ECHR: Russia liable for lost children",
+   "text": "ECHR: Russia liable for lost kids",
    "source": "ECHR",
    "lon": 7.75,
    "lat": 48.6
@@ -338,19 +323,10 @@
    "region": "Europe",
    "field": "Justice",
    "place": "Paris",
-   "text": "MPs 134–0 to study Haiti's 1825 debt",
+   "text": "MPs back Haiti 1825-debt panel",
    "source": "Haitian Times",
    "lon": 2.35,
    "lat": 48.85
-  },
-  {
-   "region": "Europe",
-   "field": "Health",
-   "place": "Belfast",
-   "text": "nurses start work-to-rule over pay",
-   "source": "RCN",
-   "lon": -5.93,
-   "lat": 54.6
   },
   {
    "region": "North America",
@@ -362,19 +338,19 @@
    "lat": 19.3
   },
   {
-   "region": "North America",
-   "field": "Diplomacy",
-   "place": "Washington",
-   "text": "Azerbaijan signs $10.2bn in deals",
+   "region": "Central America",
+   "field": "Archaeology",
+   "place": "Guatemala",
+   "text": "two royal Maya tombs found",
    "source": "Euronews",
-   "lon": -77.0,
-   "lat": 38.9
+   "lon": -89.6,
+   "lat": 17.2
   },
   {
    "region": "Caribbean",
    "field": "Security",
    "place": "Haiti",
-   "text": "Salvadoran troops move on gang areas",
+   "text": "Salvadoran troops push on gangs",
    "source": "France 24",
    "lon": -72.3,
    "lat": 18.5
@@ -389,42 +365,41 @@
    "lat": -34.6
   },
   {
-   "region": "Global",
-   "field": "Markets",
-   "place": "Crypto",
-   "text": "Bitcoin at 2-year low after NSA alert",
-   "source": "Euronews",
-   "lon": null,
-   "lat": null
-  },
-  {
    "region": "Africa",
    "field": "Science",
    "place": "South Africa",
-   "text": "MeerKAT's sharper 'Africa Nebula'",
+   "text": "MeerKAT images 'Africa Nebula'",
    "source": "SARAO",
    "lon": 21.4,
    "lat": -30.7
-  },
-  {
-   "region": "Africa",
-   "field": "Aid",
-   "place": "Horn of Africa",
-   "text": "UN seeks $2.8bn to avert famine",
-   "source": "UN",
-   "lon": 42.0,
-   "lat": 8.0
-  },
-  {
-   "region": "Europe",
-   "field": "Diplomacy",
-   "place": "Lugano",
-   "text": "OSCE ministers meet to pick a chair",
-   "source": "OSCE",
-   "lon": 8.95,
-   "lat": 46.0
   }
  ],
  "dateCheck": "Mauritania boat (capsized 1 Dec) · Lok Sabha vote (1 Dec) · Buffett's death (1 Dec) · AR-15 case (2 Dec) · Senate Epstein vote (2 Dec) · Kim Keon Hee's 4-year term (19 Nov).",
- "footer": "Every story happened, or was first reported, on Thu 3 Dec 2026 and names its source. CONFIRMED = 2+ outlets · OFFICIAL = the agency itself · REPORTED = one source or disputed. Scenes are drawings."
+ "footer": "Every story happened, or was first reported, on Thu 3 Dec 2026 and names its source. CONFIRMED = 2+ outlets · OFFICIAL = the agency itself · REPORTED = one source or disputed. Scenes are drawings.",
+ "numbers": [
+  {
+   "value": "4",
+   "label": "killed in a Kyiv mall"
+  },
+  {
+   "value": "177–65",
+   "label": "India's upper-house vote"
+  },
+  {
+   "value": "850",
+   "label": "new Lok Sabha seat cap"
+  },
+  {
+   "value": "3,915",
+   "label": "Nepal missing declared dead"
+  },
+  {
+   "value": "3,228 km",
+   "label": "Europa Clipper's pass"
+  },
+  {
+   "value": "5–3",
+   "label": "Sindarov's title lead"
+  }
+ ]
 }

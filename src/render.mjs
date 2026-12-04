@@ -47,21 +47,18 @@ function kicker(s, withField = true) {
 
 function leadCard(s) {
   return `<article class="lead">
-    <div class="art">${renderScene(s.scene, s.n)}
-      <div class="badge"><b>${esc(s.stat.value)}</b><span>${esc(s.stat.label)}</span></div>
-    </div>
+    <div class="art">${renderScene(s.scene, s.n)}</div>
     ${kicker(s)}
     <h2>${esc(s.headline)}</h2>
     <p>${esc(s.summary)}</p>
+    <p class="why"><b>Why it matters:</b> ${esc(s.why)}</p>
     <div class="src">Source: ${esc(s.source)} ${chip(s.status)}</div>
   </article>`;
 }
 
 function gridCard(s) {
   return `<article class="card">
-    <div class="art">${renderScene(s.scene, s.n)}
-      <div class="badge sm"><b>${esc(s.stat.value)}</b></div>
-    </div>
+    <div class="art">${renderScene(s.scene, s.n)}</div>
     ${kicker(s, false)}
     <h3>${esc(s.headline)}</h3>
     <p>${esc(s.summary)}</p>
@@ -75,7 +72,6 @@ function brief(b) {
 
 const half = Math.ceil(data.briefs.length / 2);
 const pins = all.filter((s) => s.lon != null).map((s) => ({ n: s.n, lon: s.lon, lat: s.lat, numbered: s.n <= illustrated.length, color: s.n <= 3 ? '#b3261e' : '#1d2433' }));
-const regionCounts = [...regions].map((r) => [r, all.filter((s) => s.region === r).length]).sort((a, b) => b[1] - a[1]);
 
 const html = `<!doctype html><html><head><meta charset="utf-8"><style>
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -99,7 +95,7 @@ body { background: #f7f2e7; color: #1d2433; font-family: 'Ubuntu Sans', 'DejaVu 
 .leads { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; padding-top: 8px; }
 .art { position: relative; overflow: hidden; border: 1px solid #1d2433; }
 .art svg { display: block; width: 100%; height: 100%; }
-.lead .art { height: 130px; }
+.lead .art { height: 120px; }
 .card .art { height: 80px; }
 .badge { position: absolute; right: 6px; bottom: 6px; background: #1d2433; color: #fff; padding: 2px 8px 3px; text-align: center; border-radius: 2px; }
 .badge b { display: block; font-family: 'DejaVu Serif', serif; font-size: 22px; line-height: 1.05; }
@@ -110,7 +106,14 @@ body { background: #f7f2e7; color: #1d2433; font-family: 'Ubuntu Sans', 'DejaVu 
 .kicker b { display: inline-block; background: #b3261e; color: #fff; border-radius: 8px; min-width: 15px; text-align: center; padding: 0 3px; }
 .kicker i { font-style: normal; color: #5a5f6b; }
 .lead h2 { font-family: 'DejaVu Serif', serif; font-size: 19.5px; line-height: 1.12; margin-top: 2px; height: 44px; overflow: hidden; }
-.lead p { font-size: 12.2px; line-height: 1.3; margin-top: 3px; height: 48px; overflow: hidden; }
+.lead p { font-size: 12.2px; line-height: 1.28; margin-top: 2px; height: 32px; overflow: hidden; }
+.lead p.why { font-size: 11.4px; height: 30px; color: #2c3344; border-left: 3px solid #b3261e; padding-left: 5px; }
+.lead p.why b { color: #b3261e; }
+.numbers { display: flex; align-items: stretch; border-bottom: 1px solid #1d2433; padding: 3px 0; }
+.numbers div { flex: 1; padding: 0 6px; border-left: 1px solid #c9bfa8; line-height: 1.05; white-space: nowrap; overflow: hidden; }
+.numbers div b { display: block; font-family: 'DejaVu Serif', serif; font-size: 21px; color: #b3261e; }
+.numbers div span { font-size: 10px; font-weight: 600; }
+.numbers .nlabel { flex: 0 0 64px; border-left: 0; padding-left: 0; font-size: 10px; font-weight: 700; letter-spacing: 1px; color: #1d2433; white-space: normal; align-self: center; }
 .src { font-size: 9.5px; color: #5a5f6b; margin-top: 2px; display: flex; justify-content: space-between; align-items: center; white-space: nowrap; }
 .chip { color: #fff; font-weight: 700; font-size: 8.5px; letter-spacing: 0.6px; padding: 1px 5px; border-radius: 2px; }
 .grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px 10px; padding-top: 8px; margin-top: 7px; border-top: 1px solid #1d2433; }
@@ -119,14 +122,13 @@ body { background: #f7f2e7; color: #1d2433; font-family: 'Ubuntu Sans', 'DejaVu 
 .card .src { font-size: 8.8px; }
 .bottom { display: grid; grid-template-columns: 330px minmax(0, 1fr); gap: 14px; margin-top: 8px; border-top: 3px double #1d2433; padding-top: 5px; flex: 1; min-height: 0; }
 .sect { font-size: 10px; font-weight: 700; letter-spacing: 1.2px; color: #b3261e; margin-bottom: 3px; }
-.map { border: 1px solid #1d2433; height: 104px; overflow: hidden; }
+.map { border: 1px solid #1d2433; height: 96px; overflow: hidden; }
 .map svg { display: block; width: 100%; height: 100%; }
-.regions { font-size: 9.4px; margin-top: 3px; line-height: 1.3; }
 .datecheck { margin-top: 4px; border: 1.5px solid #b3261e; padding: 3px 6px; font-size: 9.4px; line-height: 1.28; }
 .datecheck b { color: #b3261e; }
 .briefs { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 14px; }
 .briefs ul { list-style: none; }
-.briefs li { font-size: 11.2px; line-height: 1.25; padding: 1.4px 0; border-bottom: 1px dotted #c9bfa8; white-space: nowrap; overflow: hidden; text-overflow: clip; }
+.briefs li { font-size: 12px; line-height: 1.25; padding: 1.6px 0; border-bottom: 1px dotted #c9bfa8; white-space: nowrap; overflow: hidden; text-overflow: clip; }
 .bn { display: inline-block; min-width: 17px; font-weight: 700; color: #b3261e; }
 .bs { color: #6b6f78; }
 .foot { font-size: 8.8px; color: #4a4f5c; border-top: 1px solid #1d2433; margin-top: 4px; padding: 3px 0 5px; line-height: 1.3; }
@@ -141,6 +143,7 @@ body { background: #f7f2e7; color: #1d2433; font-family: 'Ubuntu Sans', 'DejaVu 
     </div>
   </div>
   <div class="deck">${esc(data.deck)}</div>
+  <div class="numbers"><div class="nlabel">THE DAY IN NUMBERS</div>${data.numbers.map((x) => `<div><b>${esc(x.value)}</b><span>${esc(x.label)}</span></div>`).join('')}</div>
   <div class="clock"><div>THE DAY (UTC)</div>${data.timeline.map((t) => `<div><b>${esc(t.when)}</b> ${esc(t.text)}</div>`).join('')}</div>
   <section class="leads">${data.leads.map(leadCard).join('')}</section>
   <section class="grid">${data.cards.map(gridCard).join('')}</section>
@@ -148,7 +151,6 @@ body { background: #f7f2e7; color: #1d2433; font-family: 'Ubuntu Sans', 'DejaVu 
     <div>
       <div class="sect">WHERE IT HAPPENED · RED = LEAD STORIES</div>
       <div class="map">${renderWorldMap(pins)}</div>
-      <div class="regions">${regionCounts.map(([r, c]) => `${esc(r)} <b>${c}</b>`).join(' · ')}</div>
       <div class="datecheck"><b>LEFT OUT, NOT 3 DECEMBER:</b> ${esc(data.dateCheck)}</div>
     </div>
     <div>
@@ -161,7 +163,7 @@ body { background: #f7f2e7; color: #1d2433; font-family: 'Ubuntu Sans', 'DejaVu 
 <pre id="overflow" style="display:none"></pre>
 <script>
   const bad = [];
-  for (const el of document.querySelectorAll('h1, h2, h3, p, li, .kicker, .deck, .clock div, .src, .datecheck, .foot')) {
+  for (const el of document.querySelectorAll('h1, h2, h3, p, li, .kicker, .deck, .clock div, .numbers div, .src, .datecheck, .foot')) {
     if (el.scrollHeight > el.clientHeight + 1 || el.scrollWidth > el.clientWidth + 1) bad.push(el.className + ' ' + el.tagName + ' +' + (el.scrollHeight - el.clientHeight) + 'h +' + (el.scrollWidth - el.clientWidth) + 'w: ' + el.textContent.trim().replace(/\\s+/g, ' ').slice(0, 60));
   }
   const foot = document.querySelector('.foot').getBoundingClientRect();

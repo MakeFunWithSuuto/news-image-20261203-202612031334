@@ -108,26 +108,31 @@ const SCENES = {
     `, ['#f6ecd8', '#efe0c0']);
   },
 
-  // Ethiopia: the flag over parliament, two nameplates merging into one presidency.
-  ethiopia: (id) => svg(id, `
-    <g transform="translate(0 0)">
-      <rect x="0" y="0" width="${W}" height="22" fill="#078930"/>
-      <rect x="0" y="22" width="${W}" height="22" fill="#fcdd09"/>
-      <rect x="0" y="44" width="${W}" height="22" fill="#da121a"/>
-      <circle cx="150" cy="33" r="17" fill="#0f47af"/>
-      <path d="M150 20 L153.8 30 L164 30 L156 36.5 L159 46.5 L150 40.5 L141 46.5 L144 36.5 L136 30 L146.2 30 Z" fill="none" stroke="#fcdd09" stroke-width="1.6"/>
-    </g>
-    <rect x="0" y="66" width="${W}" height="54" fill="#e9dfc9"/>
-    <g font-family="Arial, sans-serif" font-weight="700" text-anchor="middle">
-      <rect x="12" y="76" width="56" height="26" fill="#fff" stroke="${INK}" stroke-width="1.4"/>
-      <text x="40" y="94" font-size="13" fill="${INK}">PM</text>
-      <rect x="12" y="104" width="56" height="10" fill="#7a5532"/>
-      <path d="M72 89 H90 M83 82 L92 89 L83 96" fill="none" stroke="#da121a" stroke-width="3"/>
-      <rect x="96" y="72" width="104" height="32" fill="#1d2433" stroke="#fcdd09" stroke-width="2"/>
-      <text x="148" y="94" font-size="14" fill="#fcdd09">PRESIDENT</text>
-      <rect x="96" y="104" width="104" height="10" fill="#7a5532"/>
-    </g>
-  `),
+  // Ethiopia: lawmakers raise their hands under the flag; the chair at the front gains a presidential sash.
+  ethiopia: (id) => {
+    let rows = '';
+    [[78, 9, 30], [92, 8, 34], [106, 7, 38]].forEach(([y, n, gap], ri) => {
+      const x0 = 150 - ((n - 1) * gap) / 2;
+      for (let k = 0; k < n; k++) {
+        const x = x0 + k * gap;
+        const up = (k + ri) % 4 !== 3;
+        rows += `<rect x="${x - 9}" y="${y}" width="18" height="16" rx="5" fill="${ri % 2 ? '#3a4256' : '#4a5368'}"/><circle cx="${x}" cy="${y - 3}" r="5" fill="#6b4a2f"/>`;
+        if (up) rows += `<path d="M${x + 5} ${y + 2} L${x + 9} ${y - 12}" stroke="#6b4a2f" stroke-width="3" stroke-linecap="round"/>`;
+      }
+    });
+    return svg(id, `
+      <rect x="0" y="0" width="${W}" height="14" fill="#078930"/>
+      <rect x="0" y="14" width="${W}" height="14" fill="#fcdd09"/>
+      <rect x="0" y="28" width="${W}" height="14" fill="#da121a"/>
+      <circle cx="150" cy="21" r="12" fill="#0f47af"/>
+      <path d="M150 12 L152.6 19 L160 19 L154 23.5 L156.2 30.5 L150 26.2 L143.8 30.5 L146 23.5 L140 19 L147.4 19 Z" fill="none" stroke="#fcdd09" stroke-width="1.3"/>
+      <rect x="0" y="42" width="${W}" height="78" fill="#d9c9a6"/>
+      <rect x="118" y="46" width="64" height="18" fill="#7a5532" stroke="${INK}" stroke-width="1"/>
+      <circle cx="150" cy="52" r="6" fill="#6b4a2f"/>
+      <path d="M144 60 L156 52" stroke="#fcdd09" stroke-width="3"/><path d="M144 61 L156 53" stroke="#078930" stroke-width="1.2"/>
+      ${rows}
+    `, ['#d9c9a6', '#d9c9a6']);
+  },
 
   // US Senate hearing: the dais, a witness table with microphones, a chip on the screen.
   hearing: (id) => svg(id, `
@@ -208,23 +213,22 @@ const SCENES = {
     ${[0, 1, 2, 3, 4, 5, 6, 7].map((i) => `<circle cx="${258 + i * 2.6}" cy="${16 - Math.sin((i / 7) * Math.PI) * 3}" r="0.9" fill="#fff"/>`).join('')}
   `, ['#bcd8ec', '#f4e8d0']),
 
-  // Guatemala: a stepped Maya pyramid in the jungle, its tomb opened to show a jade mask.
-  maya: (id) => svg(id, `
-    ${[[18, 60], [44, 50], [262, 54], [286, 62]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="20" fill="#2f6b3a"/>`).join('')}
-    <g fill="#b59a6a" stroke="${INK}" stroke-width="1">
-      <rect x="70" y="96" width="160" height="16"/><rect x="84" y="80" width="132" height="16"/>
-      <rect x="98" y="64" width="104" height="16"/><rect x="112" y="48" width="76" height="16"/>
-      <rect x="128" y="28" width="44" height="20"/>
+  // Crypto markets: Bitcoin and Ether coins over a falling price line.
+  crypto: (id) => svg(id, `
+    <rect x="0" y="0" width="${W}" height="${H}" fill="#1d2433"/>
+    ${[24, 48, 72, 96].map((y) => `<line x1="0" y1="${y}" x2="${W}" y2="${y}" stroke="#2f3a52" stroke-width="1"/>`).join('')}
+    <polyline points="0,22 30,30 52,26 80,44 104,40 130,62 156,56 182,78 210,74 236,94 262,90 300,108" fill="none" stroke="#e85a4a" stroke-width="3"/>
+    <path d="M286 98 L300 108 L284 110 Z" fill="#e85a4a"/>
+    <g transform="translate(92 54)">
+      <circle r="30" fill="#f7931a" stroke="#fff3" stroke-width="3"/>
+      <path d="M-8 -16 H5 Q15 -16 15 -8 Q15 -1 7 0 Q17 1 17 9 Q17 17 6 17 H-8 Z M-2 -10 V-3 H4 Q8 -3 8 -6.5 Q8 -10 4 -10 Z M-2 3 V11 H5 Q10 11 10 7 Q10 3 5 3 Z" fill="#fff" fill-rule="evenodd"/>
+      <path d="M-3 -21 V-16 M4 -21 V-16 M-3 17 V22 M4 17 V22" stroke="#fff" stroke-width="2.6"/>
     </g>
-    <rect x="144" y="34" width="12" height="14" fill="${INK}"/>
-    <path d="M150 50 V112" stroke="#8a7550" stroke-width="10"/>
-    <rect x="124" y="82" width="52" height="30" fill="#2a2218" stroke="#e3c44c" stroke-width="1.5"/>
-    <path d="M136 88 Q150 84 164 88 Q166 102 150 108 Q134 102 136 88 Z" fill="#2fa36b" stroke="#145a3a" stroke-width="1"/>
-    <rect x="140" y="93" width="7" height="3" fill="#145a3a"/><rect x="153" y="93" width="7" height="3" fill="#145a3a"/>
-    <rect x="146" y="100" width="8" height="2.5" fill="#145a3a"/>
-    <rect x="0" y="112" width="${W}" height="8" fill="#4a6b2f"/>
-    ${fire(110, 108, 0.6)}${fire(190, 108, 0.6)}
-  `, ['#cfe6d8', '#efe6cc']),
+    <g transform="translate(196 52)">
+      <circle r="24" fill="#627eea"/>
+      <path d="M0 -16 L-10 1 L0 7 L10 1 Z" fill="#fff"/><path d="M0 9 L-10 3 L0 17 L10 3 Z" fill="#dfe5ff"/>
+    </g>
+  `, ['#1d2433', '#1d2433']),
 
   // Riyadh skyline at dusk: an interceptor bursts a Houthi missile over the towers.
   missile: (id) => svg(id, `
