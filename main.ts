@@ -1,5 +1,5 @@
-// Entry program for make.fun news-image-20261203 (Node 22 standard library only, offline, deterministic).
-// Validates the bundled PNG/JPEG image against the competition gate limits and writes it to /output/entry.png.
+// Entry program for make.fun news-image-20261203: the front page for Thursday 3 December 2026.
+// Node 22 standard library only, offline, deterministic: checks entry.png against the gate and copies it to /output/entry.png.
 
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -127,13 +127,14 @@ function main(): void {
   const imageBytes = readFileSync(sourcePath);
   const audit = auditImage(imageBytes);
   if (audit.issues.length > 0) {
-    for (const msg of audit.issues) {
-      console.error(`gate-warning: ${msg}`);
-    }
+    // The sealed gate scores a broken file 0, so refuse to write one rather than ship it.
+    for (const msg of audit.issues) console.error(`gate: ${msg}`);
+    process.exit(1);
   }
 
   mkdirSync(outDir, { recursive: true });
   writeFileSync(targetPath, imageBytes);
+  console.log(`wrote ${targetPath}: ${audit.width}x${audit.height} ${audit.format}, ${imageBytes.length} bytes`);
 }
 
 main();
