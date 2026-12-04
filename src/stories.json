@@ -1,0 +1,430 @@
+{
+ "date": "Thursday 3 December 2026",
+ "deck": "Missile hits a Kyiv mall · India votes for an 850-seat parliament · Ethiopia makes its PM a president · Nvidia's chief faces the Senate",
+ "timeline": [
+  {
+   "when": "ASIA AM",
+   "text": "Kim's China visit ends"
+  },
+  {
+   "when": "DELHI",
+   "text": "Upper house votes 177–65"
+  },
+  {
+   "when": "14:00 UTC",
+   "text": "Game 8 starts, Geneva"
+  },
+  {
+   "when": "15:00 UTC",
+   "text": "Huang testifies"
+  },
+  {
+   "when": "20:14 UTC",
+   "text": "Clipper passes Earth"
+  }
+ ],
+ "leads": [
+  {
+   "region": "Europe",
+   "place": "Kyiv",
+   "field": "War",
+   "scene": "mall",
+   "stat": {
+    "value": "4 killed",
+    "label": "26 wounded"
+   },
+   "headline": "Russian missile hits a Kyiv shopping centre",
+   "summary": "A ballistic missile struck a mall in the capital, killing four. Berlin summoned Russia's envoy after its Kyiv embassy was damaged.",
+   "source": "AP / Euronews / Reuters",
+   "status": "CONFIRMED",
+   "lon": 30.5,
+   "lat": 50.4
+  },
+  {
+   "region": "South Asia",
+   "place": "New Delhi",
+   "field": "Politics",
+   "scene": "seats",
+   "stat": {
+    "value": "850",
+    "label": "seat ceiling"
+   },
+   "headline": "India's parliament votes to enlarge its lower house",
+   "summary": "The Rajya Sabha passed the bill 177–65, raising the Lok Sabha cap to 850 seats, a third for women from 2029. States must now ratify.",
+   "source": "AP / Reuters / OpIndia",
+   "status": "CONFIRMED",
+   "lon": 77.2,
+   "lat": 28.6
+  },
+  {
+   "region": "Africa",
+   "place": "Addis Ababa",
+   "field": "Politics",
+   "scene": "ethiopia",
+   "stat": {
+    "value": "6 years",
+    "label": "per term"
+   },
+   "headline": "Ethiopia votes to turn its PM into a president",
+   "summary": "Lawmakers merged the prime minister and head-of-state posts. Abiy Ahmed is expected to be sworn in as president in April 2027.",
+   "source": "Reuters / Bloomberg / ABC",
+   "status": "CONFIRMED",
+   "lon": 38.7,
+   "lat": 9.0
+  }
+ ],
+ "cards": [
+  {
+   "region": "North America",
+   "place": "Washington",
+   "field": "Tech",
+   "scene": "hearing",
+   "stat": {
+    "value": "3-hour hearing"
+   },
+   "headline": "Senators grill Nvidia's Huang over China chips",
+   "summary": "He said chips were likely smuggled to China but denied any export breach.",
+   "source": "CNBC / NPR / CBS",
+   "status": "CONFIRMED",
+   "lon": -77.0,
+   "lat": 38.9
+  },
+  {
+   "region": "Middle East",
+   "place": "Saudi Arabia",
+   "field": "Conflict",
+   "scene": "missile",
+   "stat": {
+    "value": "4 killed"
+   },
+   "headline": "Four Syrian officers die at a Saudi base",
+   "summary": "Navy chief among them; a Houthi strike is blamed. Debris hurt 4 in Riyadh.",
+   "source": "AP / Reuters / France 24",
+   "status": "REPORTED",
+   "lon": 46.7,
+   "lat": 24.7
+  },
+  {
+   "region": "East Asia",
+   "place": "Tianjin",
+   "field": "Diplomacy",
+   "scene": "train",
+   "stat": {
+    "value": "Xi–Kim talks"
+   },
+   "headline": "Kim Jong Un ends his state visit to China",
+   "summary": "He left by train; Seoul says Beijing has not accepted a nuclear North Korea.",
+   "source": "Euronews / Korea Herald",
+   "status": "CONFIRMED",
+   "lon": 117.2,
+   "lat": 39.1
+  },
+  {
+   "region": "Space",
+   "place": "Above the Atlantic",
+   "field": "Science",
+   "scene": "clipper",
+   "stat": {
+    "value": "3,228 km up"
+   },
+   "headline": "NASA's Europa Clipper swings past Earth",
+   "summary": "The flyby gave the Jupiter-bound probe its last speed boost; all systems normal.",
+   "source": "NASA / Sky & Telescope",
+   "status": "OFFICIAL",
+   "lon": -25.0,
+   "lat": 8.0
+  },
+  {
+   "region": "Europe",
+   "place": "Geneva",
+   "field": "Sport",
+   "scene": "chess",
+   "stat": {
+    "value": "5–3"
+   },
+   "headline": "World title Game 8 drawn; Sindarov leads",
+   "summary": "Gukesh opened 1.c4 with White but drew in 41 moves; six games remain.",
+   "source": "FIDE / PTI",
+   "status": "CONFIRMED",
+   "lon": 6.15,
+   "lat": 46.2
+  },
+  {
+   "region": "Global",
+   "place": "WMO, Geneva",
+   "field": "Climate",
+   "scene": "elnino",
+   "stat": {
+    "value": "Since 1950"
+   },
+   "headline": "WMO: strongest El Niño on record",
+   "summary": "It peaks in Dec–Jan; Guterres warns the effects will outlast it.",
+   "source": "WMO / Euronews",
+   "status": "OFFICIAL",
+   "lon": null,
+   "lat": null
+  },
+  {
+   "region": "Europe",
+   "place": "Copenhagen · Paris",
+   "field": "Defence",
+   "scene": "nuclear",
+   "stat": {
+    "value": "Deal signed"
+   },
+   "headline": "Denmark joins France's nuclear deterrent",
+   "summary": "Copenhagen comes under the French umbrella, keeping its own policy.",
+   "source": "Reuters",
+   "status": "CONFIRMED",
+   "lon": 12.6,
+   "lat": 55.7
+  },
+  {
+   "region": "South Asia",
+   "place": "Kathmandu",
+   "field": "Disaster",
+   "scene": "nepal",
+   "stat": {
+    "value": "3,915"
+   },
+   "headline": "Nepal declares August flood missing dead",
+   "summary": "3,292 Nepalis and 623 foreigners; families can now claim compensation.",
+   "source": "ITV / Nepal govt",
+   "status": "OFFICIAL",
+   "lon": 85.3,
+   "lat": 27.7
+  },
+  {
+   "region": "South America",
+   "place": "Caracas",
+   "field": "Politics",
+   "scene": "homecoming",
+   "stat": {
+    "value": "2+ yrs exile"
+   },
+   "headline": "Venezuela's González says he is going home",
+   "summary": "The opposition leader announced his return from exile in Spain.",
+   "source": "Straits Times / Euronews",
+   "status": "REPORTED",
+   "lon": -66.9,
+   "lat": 10.5
+  },
+  {
+   "region": "Central America",
+   "place": "Guatemala",
+   "field": "Archaeology",
+   "scene": "maya",
+   "stat": {
+    "value": "1,500+ yrs"
+   },
+   "headline": "Two royal Maya tombs found in Guatemala",
+   "summary": "Archaeologists also found a pit holding remains of over 100 people.",
+   "source": "Euronews",
+   "status": "REPORTED",
+   "lon": -89.6,
+   "lat": 17.2
+  }
+ ],
+ "briefs": [
+  {
+   "region": "Middle East",
+   "field": "Security",
+   "place": "Rafah",
+   "text": "US-led force to base 500 troops in 60 days",
+   "source": "AP",
+   "lon": 34.25,
+   "lat": 31.3
+  },
+  {
+   "region": "Middle East",
+   "field": "Politics",
+   "place": "Israel",
+   "text": "six Bennett MPs split to talk to Eisenkot",
+   "source": "Haaretz",
+   "lon": 35.2,
+   "lat": 31.8
+  },
+  {
+   "region": "Middle East",
+   "field": "Security",
+   "place": "Iran",
+   "text": "Rezaei names US AI data centres as targets",
+   "source": "CNN",
+   "lon": 51.4,
+   "lat": 35.7
+  },
+  {
+   "region": "East Asia",
+   "field": "Justice",
+   "place": "Seoul",
+   "text": "Kim Keon Hee's 5-year gifts term upheld",
+   "source": "AP",
+   "lon": 127.0,
+   "lat": 37.6
+  },
+  {
+   "region": "East Asia",
+   "field": "Politics",
+   "place": "Seoul",
+   "text": "2 years since martial law: a new holiday",
+   "source": "JoongAng",
+   "lon": 126.9,
+   "lat": 37.5
+  },
+  {
+   "region": "East Asia",
+   "field": "Security",
+   "place": "Beijing",
+   "text": "air patrols aimed at Japan; Tokyo objects",
+   "source": "Kyodo",
+   "lon": 116.4,
+   "lat": 39.9
+  },
+  {
+   "region": "Southeast Asia",
+   "field": "Economy",
+   "place": "Bali",
+   "text": "Prabowo: rare-earth finds worth $200bn+",
+   "source": "Antara",
+   "lon": 115.2,
+   "lat": -8.65
+  },
+  {
+   "region": "South Asia",
+   "field": "Disaster",
+   "place": "Sylhet",
+   "text": "shopping mall fire kills 1, injures 15",
+   "source": "Daily Star",
+   "lon": 91.9,
+   "lat": 24.9
+  },
+  {
+   "region": "Europe",
+   "field": "Disaster",
+   "place": "Verona",
+   "text": "about 50 cars pile up in fog; 12 hurt",
+   "source": "Euronews",
+   "lon": 11.3,
+   "lat": 45.2
+  },
+  {
+   "region": "Europe",
+   "field": "Politics",
+   "place": "Oslo",
+   "text": "Nobel committee chair dropped, a first",
+   "source": "Euronews",
+   "lon": 10.75,
+   "lat": 59.9
+  },
+  {
+   "region": "Europe",
+   "field": "Religion",
+   "place": "Vatican",
+   "text": "abuse of nuns and friars was hidden",
+   "source": "Euronews",
+   "lon": 12.45,
+   "lat": 41.9
+  },
+  {
+   "region": "Europe",
+   "field": "Justice",
+   "place": "Strasbourg",
+   "text": "ECHR: Russia liable for lost children",
+   "source": "ECHR",
+   "lon": 7.75,
+   "lat": 48.6
+  },
+  {
+   "region": "Europe",
+   "field": "Justice",
+   "place": "Paris",
+   "text": "MPs 134–0 to study Haiti's 1825 debt",
+   "source": "Haitian Times",
+   "lon": 2.35,
+   "lat": 48.85
+  },
+  {
+   "region": "Europe",
+   "field": "Health",
+   "place": "Belfast",
+   "text": "nurses start work-to-rule over pay",
+   "source": "RCN",
+   "lon": -5.93,
+   "lat": 54.6
+  },
+  {
+   "region": "North America",
+   "field": "Justice",
+   "place": "Mexico",
+   "text": "four mayors held in a graft sweep",
+   "source": "Bloomberg",
+   "lon": -99.65,
+   "lat": 19.3
+  },
+  {
+   "region": "North America",
+   "field": "Diplomacy",
+   "place": "Washington",
+   "text": "Azerbaijan signs $10.2bn in deals",
+   "source": "Euronews",
+   "lon": -77.0,
+   "lat": 38.9
+  },
+  {
+   "region": "Caribbean",
+   "field": "Security",
+   "place": "Haiti",
+   "text": "Salvadoran troops move on gang areas",
+   "source": "France 24",
+   "lon": -72.3,
+   "lat": 18.5
+  },
+  {
+   "region": "South America",
+   "field": "Markets",
+   "place": "Argentina",
+   "text": "peso closes at its 2026 low",
+   "source": "Rio Times",
+   "lon": -58.4,
+   "lat": -34.6
+  },
+  {
+   "region": "Global",
+   "field": "Markets",
+   "place": "Crypto",
+   "text": "Bitcoin at 2-year low after NSA alert",
+   "source": "Euronews",
+   "lon": null,
+   "lat": null
+  },
+  {
+   "region": "Africa",
+   "field": "Science",
+   "place": "South Africa",
+   "text": "MeerKAT's sharper 'Africa Nebula'",
+   "source": "SARAO",
+   "lon": 21.4,
+   "lat": -30.7
+  },
+  {
+   "region": "Africa",
+   "field": "Aid",
+   "place": "Horn of Africa",
+   "text": "UN seeks $2.8bn to avert famine",
+   "source": "UN",
+   "lon": 42.0,
+   "lat": 8.0
+  },
+  {
+   "region": "Europe",
+   "field": "Diplomacy",
+   "place": "Lugano",
+   "text": "OSCE ministers meet to pick a chair",
+   "source": "OSCE",
+   "lon": 8.95,
+   "lat": 46.0
+  }
+ ],
+ "dateCheck": "Mauritania boat (capsized 1 Dec) · Lok Sabha vote (1 Dec) · Buffett's death (1 Dec) · AR-15 case (2 Dec) · Senate Epstein vote (2 Dec) · Kim Keon Hee's 4-year term (19 Nov).",
+ "footer": "Every story happened, or was first reported, on Thu 3 Dec 2026 and names its source. CONFIRMED = 2+ outlets · OFFICIAL = the agency itself · REPORTED = one source or disputed. Scenes are drawings."
+}
